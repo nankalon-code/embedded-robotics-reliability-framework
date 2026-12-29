@@ -1,0 +1,16 @@
+run_id,profile,variant,median_runtime_us,max_delay_us,min_heap_bytes,misses
+a,baseline,0,459.0,1002,352416,0
+d,stall,0,459.0,101002,352416,2
+b,steady_wait,0,69999.0,1002,352416,0
+e,burst_pair,0,459.0,31002,352416,6
+c,ramp,0,459.0,106002,352416,8
+i,stall,1,459.0,175278,352416,2
+h,ramp,1,459.0,106002,352416,8
+j,burst_pair,1,459.0,76002,352416,6
+f,baseline,1,459.0,1001,352416,0
+g,steady_wait,1,79999.0,1002,352416,0
+m,ramp,2,459.0,105048,352416,8
+o,burst_pair,2,459.0,121002,352416,8
+k,baseline,2,459.0,1001,352416,0
+l,steady_wait,2,89999.0,1002,352416,0
+n,stall,2,459.0,251002,352416,3

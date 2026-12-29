@@ -1,0 +1,7 @@
+SIMULATED | 100 ms period | 160 cycles/run
+Workload     Runs   Windows   Late runs   Episodes   Misses
+normal         60         0           0          0        0
+busy           60        60           0          0        0
+ramp           60        60          53         58      356
+stall          60        60          60         60      202
+burst_pair     60       120          60        120      680

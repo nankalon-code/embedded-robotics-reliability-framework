@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.bin
+*.elf
+*.map
+*.log
+.env*
+.venv/
+.pio/
+.ruff_cache/
+build/
+captures/
+**/session.csv
+ERRF-protocol.pdf
+audit.txt

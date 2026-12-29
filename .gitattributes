@@ -1,0 +1,5 @@
+*.csv -text
+hardware/*.txt -text
+repeat/*.txt -text
+*.pdf binary
+* whitespace=cr-at-eol

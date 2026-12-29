@@ -1,0 +1,30 @@
+ESP32-S3  |  3-cycle early warning  |  offline replay
+Train: 10 runs, 24 positive windows / 918. Validation: 5 runs.
+|--- response_ms <= 83.50
+|   |--- ewma_ms <= 1.46
+|   |   |--- class: False
+|   |--- ewma_ms >  1.46
+|   |   |--- class: False
+|--- response_ms >  83.50
+|   |--- class: True
+
+
+All profiles          Warned/events    False alerts   Median lead
+Threshold 95 ms         3 / 12                0       104.00 ms
+EWMA 105 ms             0 / 12                4              --
+Decision tree           3 / 12               32       314.00 ms
+
+Ramps                 Warned/events    False alerts   Median lead
+Threshold 95 ms         3 / 3                 0       104.00 ms
+EWMA 105 ms             0 / 3                 0              --
+Decision tree           3 / 3                 0       314.00 ms
+
+Stalls and bursts     Warned/events    False alerts   Median lead
+Threshold 95 ms         0 / 9                 0              --
+EWMA 105 ms             0 / 9                 4              --
+Decision tree           0 / 9                 0              --
+
+Controls              Warned/events    False alerts   Median lead
+Threshold 95 ms         0 / 0                 0              --
+EWMA 105 ms             0 / 0                 0              --
+Decision tree           0 / 0                32              --
