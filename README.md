@@ -1,41 +1,35 @@
 # Embedded Robotics Reliability Framework
 
-What happens when a robot controller stops sending fresh commands? This ESP32-S3 lab injects timing and command faults, monitors the receiver on a second core and plots the response in a terminal. It measures **virtual command output**. No motor is connected.
+When a robot controller stalls, how long can its last command remain active? This ESP32-S3 experiment injects faults, tracks deadlines on a second core and plots the response in your terminal. The board controls a **virtual output**. No motors are attached.
 
-## Try it in 36 seconds
+## Reproduce the results
 
-From the repository root with Python 3.10 or newer, replay the nine recorded trials. No board or extra packages are needed.
+Use Python 3.10+ from the repository root. The included recordings need no board or extra packages.
 
 ```sh
+python3 bench_v6.py v6-boots
 python3 live_v5.py --replay v5-session
 ```
 
-Watch the **OUT** row. A `#` means active and a dot means blocked or idle. In the final trial, healthy messages return but the output stays blocked because the host withholds re-arm.
+The first command verifies five boots from raw USB frames. The second replays a 36-second demo. Watch the **OUT** row. In the final trial, healthy messages return but output stays blocked because the host withholds re-arm.
 
-## V6 • Five independent software restarts
+## What we measured
 
-Run `python3 bench_v6.py v6-boots` to verify the [benchmark](v6-results.txt) from raw packets. Launch **Live-V6.command** to repeat it on the connected V5 board. This restarts the board five times and takes about 3½ minutes. [Method and limitations](V6-BENCHMARK.md)
+One board completed **45 trials and 1,800 cycles across five software restarts**. All 15 expected interruptions occurred. Ten recovered after re-arm and five stayed blocked.
 
-## V5 • One recorded run
-
-| Injected fault | Time from threshold to inhibition | Time from inhibition to fresh output |
+| Policy | Extra interruptions in 30 trials | Median lag after stall deadline |
 |---|---:|---:|
-| Missing heartbeat | 0.497 ms | 850.501 ms |
-| Controller stall | 0.500 ms | 600.501 ms |
-| Missing heartbeat, re-arm withheld | 0.500 ms | Stayed blocked |
+| Ideal 200 ms timeout · replay | 20 | 0 ms |
+| Ideal 205 ms timeout · replay | 0 | 5 ms |
+| Ideal 250 ms timeout · replay | 0 | 50 ms |
+| ESP32-S3 monitor · measured | 0 | 0.5 ms |
 
-[All 360 cycles across nine trials](v5-session/) came from one board and one boot. These are individual observations, not worst-case guarantees or physical stopping times.
+Compared with the 205 ms replay, the monitor acted 4.5 ms earlier on stalls and about 45.5 ms later on heartbeat loss. The receiver allows 250 ms of command silence. These timings describe one bench setup. Physical stopping distance remains unmeasured.
 
-## Run on hardware
+[Full results](v6-results.txt) · [Method and limitations](V6-BENCHMARK.md) · [Second-board protocol](V6.md)
 
-Use an ESP32-S3 already running V5 with native USB. Install `pyserial` in your Python environment. Run `python3 live_v5.py --live` or open **Test-V5.command** on macOS. Choose 5 and then 8 to compare recovery with and without re-arm. See the [test guide](V5-LIVE.md) for individual faults.
+## Run a live test
 
-The receiver rejects invalid timestamps. A command expires after 250 ms. A missed 100 ms task deadline can block output earlier. Recovery requires three healthy updates, an explicit host request and a fresh command. Earlier ML warnings are advisory.
+Use one compatible S3 running [V5 firmware](firmware/src), native USB and Python with `pyserial`. Run `python3 live_v5.py --live` for one suite or `python3 boot_v6.py` for five software restarts. V6 keeps the firmware fixed. On macOS, open **Test-V5.command** or **Live-V6.command**.
 
-## Reproduce or extend
-
-- [V6 repeatability and second-board tests](V6.md)
-- [Firmware configuration](firmware/platformio.ini) · [Receiver logic](firmware/src/receiver.h)
-- [ML evaluation](V3.md) · [Deadline monitor](V4.md) · [Earlier experiments and builds](HISTORY.md)
-
-This is a bench prototype. Physical stopping, independent emergency protection and robot restart behavior remain unverified.
+[Fault menu](V5-LIVE.md) · [ML evaluation](V3.md) · [Deadline monitor](V4.md) · [Build and experiment history](HISTORY.md)
