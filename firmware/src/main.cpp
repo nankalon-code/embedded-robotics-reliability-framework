@@ -4,9 +4,14 @@
 #include <esp_system.h>
 #include <esp_timer.h>
 #include "schedule.h"
+#include "warning_v3.h"
 #include "legacy.h"
 
 namespace {
+constexpr lab::Trial fresh[] = {
+#include "fresh.inc"
+};
+constexpr int freshCount = sizeof(fresh) / sizeof(*fresh);
 TaskHandle_t worker, idle, controller;
 volatile uint32_t ticks, idleTicks, workTicks, busyElapsed;
 uint32_t boot;
@@ -34,7 +39,8 @@ void compete(void *) {
     }
 }
 
-void runTrial(int id, const lab::Trial &trial) {
+void runTrial(int id, const lab::Trial &trial, bool advisory = false) {
+    warning_v3::Predictor predictor;
     if (!ready || !trial.valid()) {
         Serial.println("ERROR setup");
         return;
@@ -72,6 +78,16 @@ void runTrial(int id, const lab::Trial &trial) {
         for (int j = 0; j < 10000; ++j) sink = sink * 33u + j;
         if (wait) delay(wait);
         const int64_t finish = esp_timer_get_time();
+        // Advisory-only output. It never restarts or controls hardware.
+        if (advisory) {
+            const auto begin = esp_timer_get_time();
+            const auto flags = predictor.observe(finish - due, trial.cycles - i - 1);
+            const auto elapsed = esp_timer_get_time() - begin;
+            Serial.printf("V3,%u,%d,%d,%lld,%lld,%lld,%d,%d,%lld\n",
+                          boot, id, i, due, start, finish, int(flags.warning),
+                          int(flags.late), elapsed);
+            continue;
+        }
         const auto freeBytes = heap_caps_get_free_size(caps);
         const auto low = heap_caps_get_minimum_free_size(caps);
         const auto largest = heap_caps_get_largest_free_block(caps);
@@ -97,15 +113,20 @@ void setup() {
 
 void loop() {
     const int cmd = Serial.read();
-    if (cmd == '?') {
+    if (cmd == 'V') {
+        Serial.printf("ERRF3,%u,%d,%d\n", boot, ready, freshCount);
+    } else if (cmd == '?') {
         Serial.printf("READY,%u,%d,%d,%d\n", boot, int(esp_reset_reason()), ready, lab::count);
-    } else if (cmd == '!') {
+    } else if (cmd == '!' || cmd == '@') {
         char line[12] = {};
         size_t len = Serial.readBytesUntil('\n', line, sizeof(line)-1);
-        if (!strcmp(line, "REBOOT")) ESP.restart();
-        else if (!strcmp(line, "SMOKE")) runTrial(-1, {20, 3, 4, 10, 5, 4, false});
+        if (cmd == '!' && !strcmp(line, "REBOOT")) ESP.restart();
+        else if (!strcmp(line, "SMOKE")) runTrial(-1, {20, 3, 4, 10, 5, 4, false}, cmd == '@');
         else if (len && len <= 3 && strspn(line,"0123456789") == len && atoi(line) < lab::count)
-            runTrial(atoi(line), lab::schedule[atoi(line)]);
+            runTrial(atoi(line), lab::schedule[atoi(line)], cmd == '@');
+        else if (cmd == '@' && len == 3 && strspn(line,"0123456789") == len &&
+                 atoi(line) >= 200 && atoi(line) < 200 + freshCount)
+            runTrial(atoi(line), fresh[atoi(line) - 200], true);
         else Serial.println("ERROR command");
     } else {
         legacy(cmd);

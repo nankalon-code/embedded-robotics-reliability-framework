@@ -14,3 +14,7 @@ captures/
 **/session.csv
 ERRF-protocol.pdf
 audit.txt
+
+/live-runs/
+/v3/replay.csv
+/v3/training.sqlite

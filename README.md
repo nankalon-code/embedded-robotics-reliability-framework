@@ -1,5 +1,20 @@
 # Embedded Robotics Reliability Framework
 
+## Firmware V3 · Beat the deadline
+
+Can a controller warn you before it misses a 100 ms deadline? Replay the recorded ESP32-S3 telemetry without a board. Choose Python 3.12 and run these commands from the repository root.
+
+```sh
+python3 live_v3.py --replay session --demo
+python3 live_v3.py --replay session --quiet
+```
+
+On the fresh 18-trial recording (1,440 cycles), the frozen tree anticipated 4 of 9 late episodes with 2 false alerts. It warned on every gradual ramp that went late, but missed three sudden stalls and two combined-load episodes. The measured workload is controlled software, with no motors attached.
+
+[Field guide and demo script](ERRF-V3-Field-Guide.pdf) · [Hardware results](session/summary.txt) · [Training method](V3.md) · [Live commands](LIVE.md)
+
+For retraining or a live run, install requirements.txt in a virtual environment. Use `python train_v3.py` for offline training and `python live_v3.py --live` for a board already running V3. Build with `pio run -d firmware`. Check the board profile, 16 MB flash layout and USB configuration before deployment. Predictions are advisory.
+
 ## Firmware V2 · ESP32-S3 hardware benchmark
 
 The [V2 study](V2-RESULTS.md) includes 37,200 verified cycles across six boots, a decision tree and three timing baselines. The tree warned on 4 of 14 held-out episodes with 6 false alerts. All four hits were gradual ramps.

@@ -17,3 +17,6 @@ jobs:
       - run: python compare_v2.py measured-v2-complete
       - run: python summarize_v2.py measured-v2-complete
       - run: cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
+      - run: python live_v3.py --replay session --quiet
+      - run: python train_v3.py
+      - run: c++ -std=c++17 -Wall -Wextra -Werror tests/check_v3.cpp -o build/check_v3 && build/check_v3 < v3/replay.csv

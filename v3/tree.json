@@ -1,0 +1,116 @@
+{
+  "columns": [
+    "response_us",
+    "sustained_rise_us",
+    "projected_us"
+  ],
+  "data_sha256": "3cfd08f2120fb9d9fcfeee324698cb1fce938fc9484d3b44c58df67306b35c35",
+  "weight": 1,
+  "max_depth": 1,
+  "validation": {
+    "hits": 3,
+    "episodes": 6,
+    "false_alerts": 0,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6666666666666666,
+    "median_lead_ms": 317.015
+  },
+  "test_replay": {
+    "all": {
+      "hits": 4,
+      "episodes": 14,
+      "false_alerts": 3,
+      "precision": 0.5714285714285714,
+      "recall": 0.2857142857142857,
+      "f1": 0.38095238095238093,
+      "median_lead_ms": 322.516
+    },
+    "clean": {
+      "hits": 0,
+      "episodes": 0,
+      "false_alerts": 0,
+      "precision": null,
+      "recall": null,
+      "f1": 0,
+      "median_lead_ms": null
+    },
+    "cpu": {
+      "hits": 0,
+      "episodes": 0,
+      "false_alerts": 0,
+      "precision": null,
+      "recall": null,
+      "f1": 0,
+      "median_lead_ms": null
+    },
+    "cpu_plus_wait": {
+      "hits": 0,
+      "episodes": 4,
+      "false_alerts": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "median_lead_ms": null
+    },
+    "memory": {
+      "hits": 0,
+      "episodes": 0,
+      "false_alerts": 0,
+      "precision": null,
+      "recall": null,
+      "f1": 0,
+      "median_lead_ms": null
+    },
+    "ramp": {
+      "hits": 4,
+      "episodes": 4,
+      "false_alerts": 3,
+      "precision": 0.5714285714285714,
+      "recall": 1.0,
+      "f1": 0.7272727272727273,
+      "median_lead_ms": 322.516
+    },
+    "stall": {
+      "hits": 0,
+      "episodes": 6,
+      "false_alerts": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "median_lead_ms": null
+    },
+    "steady": {
+      "hits": 0,
+      "episodes": 0,
+      "false_alerts": 0,
+      "precision": null,
+      "recall": null,
+      "f1": 0,
+      "median_lead_ms": null
+    }
+  },
+  "nodes": [
+    {
+      "feature": 2,
+      "cutoff": 99484.5,
+      "left": 1,
+      "right": 2,
+      "warn": false
+    },
+    {
+      "feature": -2,
+      "cutoff": -2.0,
+      "left": -1,
+      "right": -1,
+      "warn": false
+    },
+    {
+      "feature": -2,
+      "cutoff": -2.0,
+      "left": -1,
+      "right": -1,
+      "warn": true
+    }
+  ]
+}
