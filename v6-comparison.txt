@@ -1,0 +1,18 @@
+
+REPLAY PASS | 360 cycles | 3 stops | 2 restarts
+v5-session
+
+REPLAY PASS | 360 cycles | 3 stops | 2 restarts
+v6-repeat
+Same boot ID | Physical board identity requires operator confirmation
+Trial                     Peak A/B (us)       Stop lag A/B (us)    Resume A/B (us)
+Healthy                   996/1001            -                    -
+Duplicate                 998/1001            -                    -
+Out of order              998/1001            -                    -
+Future timestamp          998/1001            -                    -
+Stale command             998/1001            -                    -
+Heartbeat loss            999/1002            497/500              850501/850501
+Controller stall          311000/311000       500/500              600501/600501
+CPU contention            36025/36025         -                    -
+Heartbeat loss (held)     1001/1001           500/500              -
+PASS | Both sessions reproduced the expected receiver behavior. Timing differences are descriptive.

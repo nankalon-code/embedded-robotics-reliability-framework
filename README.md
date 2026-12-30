@@ -30,6 +30,7 @@ The receiver rejects invalid timestamps. A command expires after 250 ms. A misse
 
 ## Reproduce or extend
 
+- [V6 repeatability and second-board tests](V6.md)
 - [Firmware configuration](firmware/platformio.ini) · [Receiver logic](firmware/src/receiver.h)
 - [ML evaluation](V3.md) · [Deadline monitor](V4.md) · [Earlier experiments and builds](HISTORY.md)
 

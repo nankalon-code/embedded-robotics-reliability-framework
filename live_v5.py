@@ -262,6 +262,7 @@ def run(port, folder, boot, plan, quiet):
         f"\n{mode} PASS | {len(plan) * 40} cycles | {sum(x['stops'] for x in results)} stops | {sum(bool(x['resume_us']) for x in results)} restarts"
     )
     print(folder)
+    return results
 
 
 def main():
@@ -269,6 +270,7 @@ def main():
     g = parser.add_mutually_exclusive_group(required=True)
     g.add_argument("--live", action="store_true")
     g.add_argument("--replay", type=Path)
+    parser.add_argument("--port", help="Selected V5 serial port for live mode")
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--profile", type=int, choices=range(8))
     parser.add_argument("--hold", action="store_true")
@@ -277,7 +279,7 @@ def main():
         import serial
         from serial.tools.list_ports import comports
 
-        with serial.Serial(choose(comports()), 115200, timeout=3) as s:
+        with serial.Serial(a.port or choose(comports()), 115200, timeout=3) as s:
             time.sleep(0.7)
             s.reset_input_buffer()
             s.write(b"Q")
