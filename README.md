@@ -1,5 +1,22 @@
 # Embedded Robotics Reliability Framework
 
+## Firmware V2 · ESP32-S3 hardware benchmark
+
+The [V2 study](V2-RESULTS.md) includes 37,200 verified cycles across six boots, a decision tree and three timing baselines. The tree warned on 4 of 14 held-out episodes with 6 false alerts. All four hits were gradual ramps.
+
+Run offline with Python 3.12 after installing requirements.txt in a virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python collect_v2.py measured-v2-complete
+python summarize_v2.py measured-v2-complete
+python compare_v2.py measured-v2-complete
+```
+
+The published manifest omits host timestamps. The boot IDs are random session labels. The 102 original measurement files and their checksums are unchanged. Firmware V2 supports the V1 commands below.
+
+## V1 study
+
 Can recent task timing warn of a new deadline miss? This project records a periodic workload on an ESP32-S3 and replays the measurements through three warning methods. Start with the included traces. No external sensors are needed.
 
 ## Run the comparison

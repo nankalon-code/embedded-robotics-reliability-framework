@@ -1,0 +1,37 @@
+{
+  "features": [
+    "response_ms",
+    "ewma_ms",
+    "two_step_change_ms"
+  ],
+  "horizon_cycles": 3,
+  "ewma_alpha": 0.5,
+  "period_us": 100000,
+  "training_boots": [
+    1,
+    2,
+    3
+  ],
+  "rules": {
+    "field": "response_ms",
+    "cutoff_ms": 88.48450088500977,
+    "le": {
+      "field": "two_step_change_ms",
+      "cutoff_ms": 10.769499778747559,
+      "le": false,
+      "gt": false
+    },
+    "gt": {
+      "field": "two_step_change_ms",
+      "cutoff_ms": 3.5,
+      "le": false,
+      "gt": true
+    }
+  },
+  "methods": [
+    "Frozen 95 ms",
+    "Threshold 105 ms",
+    "EWMA 105 ms",
+    "Decision tree"
+  ]
+}

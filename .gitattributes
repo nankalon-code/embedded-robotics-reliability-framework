@@ -3,3 +3,4 @@ hardware/*.txt -text
 repeat/*.txt -text
 *.pdf binary
 * whitespace=cr-at-eol
+measured-v2-complete/*.txt -text

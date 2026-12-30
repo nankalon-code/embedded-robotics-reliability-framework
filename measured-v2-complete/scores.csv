@@ -1,0 +1,33 @@
+profile,method,warned,episodes,false_alerts,median_lead_ms
+all,Frozen 95 ms,2,14,12,102.016
+all,Threshold 105 ms,0,14,0,
+all,EWMA 105 ms,0,14,7,
+all,Decision tree,4,14,6,107.5155
+clean,Frozen 95 ms,0,0,0,
+clean,Threshold 105 ms,0,0,0,
+clean,EWMA 105 ms,0,0,0,
+clean,Decision tree,0,0,0,
+cpu,Frozen 95 ms,0,0,0,
+cpu,Threshold 105 ms,0,0,0,
+cpu,EWMA 105 ms,0,0,0,
+cpu,Decision tree,0,0,0,
+cpu_plus_wait,Frozen 95 ms,0,4,0,
+cpu_plus_wait,Threshold 105 ms,0,4,0,
+cpu_plus_wait,EWMA 105 ms,0,4,3,
+cpu_plus_wait,Decision tree,0,4,2,
+memory,Frozen 95 ms,0,0,0,
+memory,Threshold 105 ms,0,0,0,
+memory,EWMA 105 ms,0,0,0,
+memory,Decision tree,0,0,0,
+ramp,Frozen 95 ms,2,4,2,102.016
+ramp,Threshold 105 ms,0,4,0,
+ramp,EWMA 105 ms,0,4,3,
+ramp,Decision tree,4,4,2,107.5155
+stall,Frozen 95 ms,0,6,0,
+stall,Threshold 105 ms,0,6,0,
+stall,EWMA 105 ms,0,6,1,
+stall,Decision tree,0,6,1,
+steady,Frozen 95 ms,0,0,10,
+steady,Threshold 105 ms,0,0,0,
+steady,EWMA 105 ms,0,0,0,
+steady,Decision tree,0,0,1,

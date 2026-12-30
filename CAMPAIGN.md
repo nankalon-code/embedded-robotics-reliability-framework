@@ -1,3 +1,5 @@
+**Completed.** See [the measured results](V2-RESULTS.md). The pre-recording plan below describes the original V1 limitations.
+
 # Next hardware study
 
 **Plan only.** The installed LAB1 firmware supports fixed schedules. It cannot execute this CSV. Generate it with `python campaign.py > planned-runs.csv`. The targets are inputs, never measured outcomes.

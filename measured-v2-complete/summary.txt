@@ -1,0 +1,12 @@
+ESP32-S3  |  measured V2  |  late cycles, all boots
+Profile          Cycles   Late  Episodes    Late cycles (scaled to peak count)
+clean             18000      0        0
+stall              3600     39       18    ###########
+memory             3600      0        0
+cpu                3600      0        0
+steady             3600      0        0
+ramp               3600     61       14    #################
+cpu_plus_wait      1200    106        4    ##############################
+Memory trials ending with initial free heap: 18 / 18
+Peak temporary reservation: 32768 bytes
+Minimum largest free block: 286708 bytes

@@ -1,0 +1,63 @@
+Tree trained on 17713 windows, 48 positive. Alert horizon: 3 cycles.
+|--- response_ms <= 88.48
+|   |--- two_step_change_ms <= 10.77
+|   |   |--- class: False
+|   |--- two_step_change_ms >  10.77
+|   |   |--- class: False
+|--- response_ms >  88.48
+|   |--- two_step_change_ms <= 3.50
+|   |   |--- class: False
+|   |--- two_step_change_ms >  3.50
+|   |   |--- class: True
+
+train 48 runs 18000 cycles 47 misses 16 episodes
+validation 16 runs 6000 cycles 21 misses 6 episodes
+test 38 runs 13200 cycles 138 misses 14 episodes
+
+all                  warned / total    false   median lead
+Frozen 95 ms            2 /   14       12      102.02 ms
+Threshold 105 ms        0 /   14        0             --
+EWMA 105 ms             0 /   14        7             --
+Decision tree           4 /   14        6      107.52 ms
+
+clean                warned / total    false   median lead
+Frozen 95 ms            0 /    0        0             --
+Threshold 105 ms        0 /    0        0             --
+EWMA 105 ms             0 /    0        0             --
+Decision tree           0 /    0        0             --
+
+cpu                  warned / total    false   median lead
+Frozen 95 ms            0 /    0        0             --
+Threshold 105 ms        0 /    0        0             --
+EWMA 105 ms             0 /    0        0             --
+Decision tree           0 /    0        0             --
+
+cpu_plus_wait        warned / total    false   median lead
+Frozen 95 ms            0 /    4        0             --
+Threshold 105 ms        0 /    4        0             --
+EWMA 105 ms             0 /    4        3             --
+Decision tree           0 /    4        2             --
+
+memory               warned / total    false   median lead
+Frozen 95 ms            0 /    0        0             --
+Threshold 105 ms        0 /    0        0             --
+EWMA 105 ms             0 /    0        0             --
+Decision tree           0 /    0        0             --
+
+ramp                 warned / total    false   median lead
+Frozen 95 ms            2 /    4        2      102.02 ms
+Threshold 105 ms        0 /    4        0             --
+EWMA 105 ms             0 /    4        3             --
+Decision tree           4 /    4        2      107.52 ms
+
+stall                warned / total    false   median lead
+Frozen 95 ms            0 /    6        0             --
+Threshold 105 ms        0 /    6        0             --
+EWMA 105 ms             0 /    6        1             --
+Decision tree           0 /    6        1             --
+
+steady               warned / total    false   median lead
+Frozen 95 ms            0 /    0       10             --
+Threshold 105 ms        0 /    0        0             --
+EWMA 105 ms             0 /    0        0             --
+Decision tree           0 /    0        1             --
