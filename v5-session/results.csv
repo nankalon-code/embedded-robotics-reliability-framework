@@ -1,0 +1,10 @@
+profile,hold,stops,lag_us,resume_us,peak_us
+Healthy,0,0,,,996
+Duplicate,0,0,,,998
+Out of order,0,0,,,998
+Future timestamp,0,0,,,998
+Stale command,0,0,,,998
+Heartbeat loss,0,1,497,850501,999
+Controller stall,0,1,500,600501,311000
+CPU contention,0,0,,,36025
+Heartbeat loss,1,1,500,,1001

@@ -7,6 +7,7 @@
 #include "warning_v3.h"
 #include "deadline_guard.h"
 #include "legacy.h"
+#include "receiver.h"
 
 namespace {
 constexpr lab::Trial fresh[] = {
@@ -42,6 +43,7 @@ void compete(void *) {
 
 portMUX_TYPE guardLock = portMUX_INITIALIZER_UNLOCKED;
 v4::DeadlineGuard guard;
+v5::Receiver receiver;
 bool monitorReady = false;
 
 // Fixed-size FIFO: no heap use, blocking calls or USB writes under guardLock.
@@ -51,6 +53,8 @@ struct Frame {
     int warning, late, monitor, closed;
     unsigned healthy;
     bool event;
+    int alarm;
+    bool command;
 };
 constexpr unsigned capacity = 32;
 Frame frames[capacity];
@@ -84,7 +88,13 @@ void reportFrames(void *) {
             vTaskDelay(1);
             continue;
         }
-        if (f.event) {
+        if (f.alarm) {
+            Serial.printf("STOP,%u,%d,%d,%d,%lld,%lld\n",boot,f.id,f.seq,f.alarm,f.due,f.detected);
+        } else if (f.command) {
+            Serial.printf("V5,%u,%d,%d,%lld,%lld,%lld,%d,%d,%d,%u,%d,%lld\n",
+                          boot,f.id,f.seq,f.due,f.start,f.finish,f.warning,f.late,
+                          f.closed,f.healthy,f.monitor,f.inference);
+        } else if (f.event) {
             Serial.printf("TRIP,%u,%d,%d,%lld,%lld\n", boot, f.id, f.seq,
                           f.due + period, f.detected);
         } else {
@@ -95,12 +105,15 @@ void reportFrames(void *) {
     }
 }
 
+#include "lab_v5.h"
+
 // A different core can close the simulated gate even when loop() stops returning.
 // Never print or wait while holding the cross-core lock.
 void monitorDeadline(void *) {
     for (;;) {
         portENTER_CRITICAL(&guardLock);
         const int64_t now = esp_timer_get_time();
+        checkReceiver(now);
         if (guard.poll(now) && demo && !previousLate) {
             Frame f{};
             f.id = trialId;
@@ -189,7 +202,7 @@ void runTrial(int id, const lab::Trial &trial, bool advisory = false, bool guard
             if (guarded) {
                 const Frame packet{id, i, due, start, finish, elapsed, verdict.detected_us,
                                    int(flags.warning), int(flags.late), int(verdict.by_monitor),
-                                   int(verdict.closed), verdict.healthy, false};
+                                   int(verdict.closed), verdict.healthy, false, 0, false};
                 portENTER_CRITICAL(&guardLock);
                 if (!overflow) enqueueLocked(packet);
                 const bool failed = overflow;
@@ -239,7 +252,11 @@ void setup() {
 
 void loop() {
     const int cmd = Serial.read();
-    if (cmd == 'R') {
+    if (cmd == 'Q') {
+        Serial.printf("ERRF5,%u,%d,8\n",boot,ready && monitorReady);
+    } else if (cmd >= '0' && cmd <= '7') {
+        commandTrial(cmd-'0');
+    } else if (cmd == 'R') {
         Serial.printf("ERRF4R,%u,%d,%d\n", boot, ready && monitorReady, freshCount);
     } else if (cmd == 'G') {
         Serial.printf("ERRF4,%u,%d,%d\n", boot, ready && monitorReady, freshCount);

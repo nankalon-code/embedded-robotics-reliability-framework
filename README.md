@@ -1,5 +1,9 @@
 # Embedded Robotics Reliability Framework
 
+## V5 command receiver
+
+[Run a fault test](V5-LIVE.md) with Test-V5.command or replay the [hardware results](v5-session/results.csv) with Replay-V5.command. The output is virtual.
+
 ## V4 hardware experiment
 
 Open Live-V4.command for a fresh hardware run or Replay-V4-Live.command for three recorded trials. See [V4 results and controls](V4.md).
