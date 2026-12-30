@@ -12,7 +12,11 @@ python3 live_v5.py --replay v5-session
 
 Watch the **OUT** row. A `#` means active and a dot means blocked or idle. In the final trial, healthy messages return but the output stays blocked because the host withholds re-arm.
 
-## What the board measured
+## V6 • Five independent software restarts
+
+Run `python3 bench_v6.py v6-boots` to verify the [benchmark](v6-results.txt) from raw packets. Launch **Live-V6.command** to repeat it on the connected V5 board. This restarts the board five times and takes about 3½ minutes. [Method and limitations](V6-BENCHMARK.md)
+
+## V5 • One recorded run
 
 | Injected fault | Time from threshold to inhibition | Time from inhibition to fresh output |
 |---|---:|---:|

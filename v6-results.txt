@@ -1,0 +1,19 @@
+Boot   TTL lag   Stall lag    Held lag    TTL resume   Stall resume (us)
+   1       500         500         497        850501         600501
+   2       500         500         497        850501         600501
+   3       501         500         498        850500         600501
+   4       501         500         497        850500         600501
+   5       500         500         497        850501         600501
+
+45 trials | 15 inhibits | 10 recoveries | 5 stayed blocked
+Inhibit lag (us)   min 497   median 500   max 501
+Healthy peak response (us)   1014
+Median recovery (ms)   heartbeat 850.501    stall 600.501
+Stall vs ideal 250 ms timeout   49.500 ms earlier (median)
+Policy          Extra cuts/30   Stall lag ms   Heartbeat lag ms
+200 ms ideal           20           0.000            -50.000
+205 ms ideal            0           5.000            -45.000
+225 ms ideal            0          25.000            -25.000
+250 ms ideal            0          50.000              0.000
+S3 measured             0           0.500              0.499
+Virtual output only | software restarts on one board

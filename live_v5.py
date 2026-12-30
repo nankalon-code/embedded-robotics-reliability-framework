@@ -188,11 +188,11 @@ def draw(mode, n, p, hold, rows, alarm, history):
     print("\033[H" + "\033[K\n".join(lines) + "\033[J", end="", flush=True)
 
 
-def run(port, folder, boot, plan, quiet):
+def run(port, folder, boot, plan, quiet, label=""):
     history = []
     results = []
     hashes = {}
-    mode = "LIVE USB" if port else "REPLAY"
+    mode = ("LIVE USB " + label).strip() if port else "REPLAY"
     if not quiet:
         print("\033[2J", end="")
     for n, (p, hold) in enumerate(plan):

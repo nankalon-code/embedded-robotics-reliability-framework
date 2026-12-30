@@ -1,0 +1,52 @@
+{
+  "boot": 3794876135,
+  "plan": [
+    [
+      0,
+      false
+    ],
+    [
+      1,
+      false
+    ],
+    [
+      2,
+      false
+    ],
+    [
+      3,
+      false
+    ],
+    [
+      4,
+      false
+    ],
+    [
+      5,
+      false
+    ],
+    [
+      6,
+      false
+    ],
+    [
+      7,
+      false
+    ],
+    [
+      5,
+      true
+    ]
+  ],
+  "hashes": {
+    "00.raw": "aba7ac6093ed60e90950feeffb9af6e4a8b03721f3368bc70b4cfaf95bb31be8",
+    "01.raw": "85d195e7db38b606e0676d820d9a725145e4d016f051a643f9e022a8198e46e3",
+    "02.raw": "d63a91f3658de90ea7a6b4456de93090f3c0d8e2b4cd9890d012eb9919c968c1",
+    "03.raw": "f991d80267fa5a8b1ee947e7aa1d16bbfc091b32cf3449ecd6bd1a3a2ed70ae6",
+    "04.raw": "e9dda7883068c053d8fba5960c9ed4b92fb9a16f96e99abec19315dad8f863dd",
+    "05.raw": "0c435c95120ced4fc982cc9192d308e3b307a11d692d8ef23dad2c69095d2e72",
+    "06.raw": "18c3ee36bf48023ed48008299f9d278717e292c0e7cdb5a7f454d25300b2ca56",
+    "07.raw": "625edfc28acf4d9f6c9d69c70d6d55dadf83737bf05637d7ea188e710804b57f",
+    "08.raw": "0e7c3739a64f21d5235914479f81817e7a3e45d9f5906de2cec7ac8eb8676a04"
+  }
+}
