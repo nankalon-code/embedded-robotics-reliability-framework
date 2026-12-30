@@ -18,3 +18,4 @@ audit.txt
 /live-runs/
 /v3/replay.csv
 /v3/training.sqlite
+/live-v4-runs/

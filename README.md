@@ -1,8 +1,8 @@
 # Embedded Robotics Reliability Framework
 
-## V4 local development
+## V4 hardware experiment
 
-[Read the deadline monitor experiment](V4.md) or run Replay-V4.command. No hardware is required for this replay. The last hardware-tested firmware is V3.
+Open Live-V4.command for a fresh hardware run or Replay-V4-Live.command for three recorded trials. See [V4 results and controls](V4.md).
 
 ## Firmware V3 · Beat the deadline
 

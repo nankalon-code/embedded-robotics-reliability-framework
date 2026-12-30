@@ -36,5 +36,19 @@ int main() {
     REQUIRE(g.poll(5000100001LL));
     REQUIRE(g.complete(5000111111LL,true).by_monitor);
     REQUIRE(!g.active() && g.closed());
+    // Explicit virtual-gate trial: interruptions reset the recovery streak.
+    REQUIRE(g.begin(0,100,true));
+    REQUIRE(g.poll(101));
+    REQUIRE(g.complete(130,false).closed);
+    REQUIRE(g.complete(180,false).healthy==1);
+    REQUIRE(g.complete(260,false).healthy==2);
+    REQUIRE(g.complete(401,false).healthy==0);
+    REQUIRE(g.complete(450,false).closed);
+    REQUIRE(g.complete(600,false).closed);
+    d=g.complete(650,false);
+    REQUIRE(!d.closed && d.healthy==3);
+    REQUIRE(g.complete(780,false).healthy==0);
+    REQUIRE(g.poll(901) && g.closed());
+    REQUIRE(g.complete(902,true).closed && !g.active());
     std::puts("Guard checks passed including permanent stall and explicit reset");
 }
