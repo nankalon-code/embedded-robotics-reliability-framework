@@ -1,0 +1,7 @@
+V4 | Simulated polling on V3 measurements (no hardware latency claim)
+Period   Episodes caught before finish    Fallback   Median time gained
+  1 ms             9 / 9                     0            8.977 ms
+                    72 late cycles matched across all 1440 samples
+  5 ms             5 / 9                     4            4.977 ms
+ 10 ms             4 / 9                     5            0.000 ms
+ 20 ms             3 / 9                     6            0.000 ms

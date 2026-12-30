@@ -1,5 +1,9 @@
 # Embedded Robotics Reliability Framework
 
+## V4 local development
+
+[Read the deadline monitor experiment](V4.md) or run Replay-V4.command. No hardware is required for this replay. The last hardware-tested firmware is V3.
+
 ## Firmware V3 · Beat the deadline
 
 Can a controller warn you before it misses a 100 ms deadline? Replay the recorded ESP32-S3 telemetry without a board. Choose Python 3.12 and run these commands from the repository root.
